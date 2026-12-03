@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CalcPro</string>
+    <string name="title_history">Calculation History</string>
+    <string name="title_settings">Settings</string>
+
+    <!-- Top bar & actions -->
+    <string name="cd_history">Open calculation history</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_copy_result">Copy result to clipboard</string>
+    <string name="cd_toggle_scientific">Toggle scientific keypad</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_clear_history">Clear all history</string>
+    <string name="cd_delete_entry">Delete history item</string>
+    <string name="cd_backspace">Delete last character</string>
+
+    <!-- Mode labels -->
+    <string name="mode_deg">DEG</string>
+    <string name="mode_rad">RAD</string>
+    <string name="label_scientific">SCI</string>
+    <string name="label_basic">STD</string>
+    <string name="btn_copy">Copy</string>
+
+    <!-- Calculator Keys -->
+    <string name="key_ac">AC</string>
+    <string name="key_del">DEL</string>
+    <string name="key_plus_minus">+/−</string>
+    <string name="key_percent">%</string>
+    <string name="key_divide">÷</string>
+    <string name="key_multiply">×</string>
+    <string name="key_subtract">−</string>
+    <string name="key_add">+</string>
+    <string name="key_equals">=</string>
+    <string name="key_dot">.</string>
+    <string name="key_0">0</string>
+    <string name="key_1">1</string>
+    <string name="key_2">2</string>
+    <string name="key_3">3</string>
+    <string name="key_4">4</string>
+    <string name="key_5">5</string>
+    <string name="key_6">6</string>
+    <string name="key_7">7</string>
+    <string name="key_8">8</string>
+    <string name="key_9">9</string>
+
+    <!-- Scientific Keys -->
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_open_paren">(</string>
+    <string name="key_close_paren">)</string>
+
+    <!-- Feedback & Errors -->
+    <string name="copied_to_clipboard">Result copied to clipboard</string>
+    <string name="nothing_to_copy">Nothing to copy yet</string>
+    <string name="error_divide_by_zero">Cannot divide by 0</string>
+    <string name="error_invalid_expression">Invalid expression</string>
+    <string name="error_domain">Math domain error</string>
+    <string name="default_result">0</string>
+
+    <!-- History Screen -->
+    <string name="history_empty_title">No calculations yet</string>
+    <string name="history_empty_subtitle">Your solved equations will appear here so you can reuse or copy them anytime.</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="confirm_clear_title">Clear all history?</string>
+    <string name="confirm_clear_message">This will permanently remove all saved calculations.</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="history_tap_hint">Tap any calculation to reuse it</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_appearance_section">Appearance</string>
+    <string name="settings_theme_title">Theme Mode</string>
+    <string name="settings_theme_subtitle">Dark mode is active by default</string>
+    <string name="theme_dark">Dark Mode</string>
+    <string name="theme_light">Light Mode</string>
+    <string name="theme_system">Follow System</string>
+
+    <string name="settings_calc_section">Calculator Behavior</string>
+    <string name="settings_angle_title">Trigonometric Angle Unit</string>
+    <string name="settings_angle_subtitle">Used for sin, cos, and tan functions</string>
+    <string name="angle_degrees">Degrees (DEG)</string>
+    <string name="angle_radians">Radians (RAD)</string>
+    <string name="settings_haptics_title">Haptic Feedback</string>
+    <string name="settings_haptics_subtitle">Subtle vibration when tapping keypad buttons</string>
+    <string name="settings_scientific_default_title">Show Scientific Panel on Launch</string>
+    <string name="settings_scientific_default_subtitle">Keep sin, cos, log, √, and power keys expanded</string>
+
+    <string name="settings_data_section">Data &amp; Info</string>
+    <string name="settings_clear_history_title">Clear Calculation History</string>
+    <string name="settings_clear_history_subtitle">Remove all saved equations from this device</string>
+    <string name="settings_about_title">CalcPro v1.0</string>
+    <string name="settings_about_subtitle">Precision scientific &amp; standard calculator built with Material Design</string>
+</resources>

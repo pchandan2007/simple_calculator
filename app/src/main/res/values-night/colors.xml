@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Semantic Palette (Default) -->
+    <color name="calc_background">#0D1017</color>
+    <color name="calc_surface">#151A24</color>
+    <color name="calc_surface_elevated">#1C2331</color>
+    <color name="calc_display_stroke">#262F40</color>
+
+    <color name="calc_text_primary">#F8FAFC</color>
+    <color name="calc_text_secondary">#94A3B8</color>
+    <color name="calc_text_error">#FF6B6B</color>
+
+    <!-- Key Surfaces -->
+    <color name="key_number_bg">#202634</color>
+    <color name="key_number_text">#F8FAFC</color>
+    <color name="key_number_stroke">#2A3346</color>
+
+    <color name="key_operator_bg">#352512</color>
+    <color name="key_operator_text">#FFA726</color>
+
+    <color name="key_equals_bg">#FF9F0A</color>
+    <color name="key_equals_text">#0D1017</color>
+
+    <color name="key_scientific_bg">#182130</color>
+    <color name="key_scientific_text">#60B8FA</color>
+
+    <color name="key_utility_bg">#262E3F</color>
+    <color name="key_utility_text">#CBD5E1</color>
+    <color name="key_clear_text">#FF6B6B</color>
+    <color name="key_del_text">#FFA726</color>
+
+    <color name="calc_accent">#FF9F0A</color>
+    <color name="calc_accent_subtle">#26FF9F0A</color>
+    <color name="calc_ripple">#33FFFFFF</color>
+    <color name="calc_divider">#232B3B</color>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "CalcPro",
+  "description": "Professional Android scientific calculator with dark/light modes, calculation history, and clipboard support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

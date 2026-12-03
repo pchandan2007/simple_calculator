@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CalcPro" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/calc_accent</item>
+        <item name="colorOnPrimary">@color/key_equals_text</item>
+        <item name="colorSurface">@color/calc_surface</item>
+        <item name="colorOnSurface">@color/calc_text_primary</item>
+        <item name="android:colorBackground">@color/calc_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+</resources>

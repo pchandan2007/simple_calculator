@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/calc_background"
+    android:orientation="vertical"
+    android:paddingHorizontal="12dp"
+    android:paddingBottom="10dp"
+    tools:context=".MainActivity">
+
+    <!-- Top App Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp">
+
+        <TextView
+            android:id="@+id/tv_app_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/space_grotesk"
+            android:text="@string/app_name"
+            android:textColor="@color/calc_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Angle Mode Badge (DEG / RAD) -->
+        <TextView
+            android:id="@+id/btn_angle_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_pill_badge"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/space_grotesk"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:paddingHorizontal="10dp"
+            android:text="@string/mode_deg"
+            android:textColor="@color/calc_accent"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Scientific Toggle Badge (SCI / STD) -->
+        <TextView
+            android:id="@+id/btn_toggle_scientific"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_pill_badge"
+            android:clickable="true"
+            android:contentDescription="@string/cd_toggle_scientific"
+            android:focusable="true"
+            android:fontFamily="@font/space_grotesk"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:paddingHorizontal="10dp"
+            android:text="@string/label_scientific"
+            android:textColor="@color/key_scientific_text"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btn_history"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_history"
+            android:src="@drawable/ic_history" />
+
+        <ImageButton
+            android:id="@+id/btn_settings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_settings"
+            android:src="@drawable/ic_settings" />
+    </LinearLayout>
+
+    <!-- Calculation Display Card -->
+    <LinearLayout
+        android:id="@+id/display_panel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="10dp"
+        android:layout_weight="1.1"
+        android:background="@drawable/bg_display_panel"
+        android:minHeight="132dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="18dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="14dp">
+
+        <!-- Top Strip Inside Display: Copy Result Action -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical|end"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/btn_copy_result"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_pill_badge"
+                android:clickable="true"
+                android:contentDescription="@string/cd_copy_result"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_copy" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:fontFamily="@font/inter"
+                    android:text="@string/btn_copy"
+                    android:textColor="@color/calc_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Expression Input Line -->
+        <HorizontalScrollView
+            android:id="@+id/hsv_expression"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <TextView
+                android:id="@+id/tv_expression"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/space_grotesk"
+                android:gravity="end|center_vertical"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text=""
+                android:textColor="@color/calc_text_secondary"
+                android:textSize="24sp"
+                tools:text="200 × 10%" />
+        </HorizontalScrollView>
+
+        <!-- Primary Result / Output Line -->
+        <TextView
+            android:id="@+id/tv_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/space_grotesk"
+            android:gravity="end|center_vertical"
+            android:maxLines="1"
+            android:text="@string/default_result"
+            android:textColor="@color/calc_text_primary"
+            android:textSize="44sp"
+            android:textStyle="bold"
+            app:autoSizeMaxTextSize="46sp"
+            app:autoSizeMinTextSize="20sp"
+            app:autoSizeStepGranularity="2sp"
+            app:autoSizeTextType="uniform"
+            tools:text="20" />
+    </LinearLayout>
+
+    <!-- Scientific Functions Panel (Collapsible) -->
+    <LinearLayout
+        android:id="@+id/scientific_panel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="4dp"
+        android:layout_weight="0.82"
+        android:orientation="vertical">
+
+        <!-- Scientific Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_sin"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_sin" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cos"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_cos" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_tan"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_tan" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_log"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_log" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_sqrt"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_sqrt"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <!-- Scientific Row 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_square"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_square" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_power"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_power" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_reciprocal"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_reciprocal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_open_paren"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_open_paren"
+                android:textSize="17sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_close_paren"
+                style="@style/CalcButtonScientific"
+                android:text="@string/key_close_paren"
+                android:textSize="17sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Primary 5x4 Keypad -->
+    <LinearLayout
+        android:id="@+id/standard_keypad"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2.25"
+        android:orientation="vertical">
+
+        <!-- Row 1: AC, DEL, %, ÷ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_ac"
+                style="@style/CalcButtonUtility"
+                android:text="@string/key_ac"
+                android:textColor="@color/key_clear_text" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_del"
+                style="@style/CalcButtonUtility"
+                android:contentDescription="@string/cd_backspace"
+                android:text="@string/key_del"
+                android:textColor="@color/key_del_text" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_percent"
+                style="@style/CalcButtonUtility"
+                android:text="@string/key_percent"
+                android:textSize="22sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_divide"
+                style="@style/CalcButtonOperator"
+                android:text="@string/key_divide" />
+        </LinearLayout>
+
+        <!-- Row 2: 7, 8, 9, × -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_7"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_7" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_8"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_8" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_9"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_9" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_multiply"
+                style="@style/CalcButtonOperator"
+                android:text="@string/key_multiply" />
+        </LinearLayout>
+
+        <!-- Row 3: 4, 5, 6, − -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_4"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_4" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_5"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_5" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_6"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_6" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_subtract"
+                style="@style/CalcButtonOperator"
+                android:text="@string/key_subtract" />
+        </LinearLayout>
+
+        <!-- Row 4: 1, 2, 3, + -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_1"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_2"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_2" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_3"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_3" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_add"
+                style="@style/CalcButtonOperator"
+                android:text="@string/key_add" />
+        </LinearLayout>
+
+        <!-- Row 5: +/-, 0, ., = -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_plus_minus"
+                style="@style/CalcButtonUtility"
+                android:text="@string/key_plus_minus" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_0"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_0" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_dot"
+                style="@style/CalcButtonNumber"
+                android:text="@string/key_dot" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_equals"
+                style="@style/CalcButtonEquals"
+                android:text="@string/key_equals" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
